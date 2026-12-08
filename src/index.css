@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #090817;
+    --bg-surface: #0D1020;
+    --bg-card: #15172B;
+    --accent-primary: #7C3AED;
+    --accent-secondary: #A855F7;
+    --accent-lavender: #C4B5FD;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: #F3F4F6;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+/* Custom Glowing Background Grid */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(168, 85, 247, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(168, 85, 247, 0.05) 1px, transparent 1px);
+}
+
+.bg-radial-glow {
+  background: radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.22) 0%, rgba(13, 16, 32, 0) 70%);
+}
+
+.bg-ambient-orb-1 {
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.15) 0%, transparent 70%);
+}
+
+.bg-ambient-orb-2 {
+  background: radial-gradient(circle, rgba(124, 58, 237, 0.12) 0%, transparent 70%);
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: rgba(21, 23, 43, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(168, 85, 247, 0.18);
+}
+
+.glass-panel-glow {
+  background: rgba(21, 23, 43, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(196, 181, 253, 0.3);
+  box-shadow: 0 0 25px -4px rgba(124, 58, 237, 0.25);
+}
+
+.glass-input {
+  background: rgba(13, 16, 32, 0.7);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  backdrop-filter: blur(8px);
+}
+
+.glass-input:focus {
+  border-color: #A855F7;
+  box-shadow: 0 0 12px rgba(168, 85, 247, 0.35);
+  outline: none;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090817;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2E2954;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7C3AED;
+}
+
+/* High Contrast Mode */
+.high-contrast {
+  --bg-primary: #000000 !important;
+  --bg-surface: #0a0a0a !important;
+  --bg-card: #121212 !important;
+}
+
+.high-contrast .glass-panel {
+  background: #000000 !important;
+  border: 2px solid #C4B5FD !important;
+}
+
+.high-contrast button {
+  border: 2px solid #FFFFFF !important;
+}
+
+/* Dyslexia Friendly Font Mode */
+.font-dyslexic {
+  font-family: 'Comic Sans MS', 'Arial', sans-serif !important;
+  letter-spacing: 0.05em !important;
+  line-height: 1.8 !important;
+}
+
+/* Reduced Motion Preference */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-delay: -1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    background-attachment: initial !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}
