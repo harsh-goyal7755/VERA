@@ -4,6 +4,12 @@ VERA (Visual, Expressive & Real-time Assistant) is an accessibility-focused web 
 
 Built using React, TypeScript, Vite, and Tailwind CSS, VERA integrates browser-based machine-learning technologies and web APIs to explore more accessible digital interaction.
 
+## 🎬 Project Demonstration
+
+[![Watch VERA Project Demonstration](https://img.youtube.com/vi/ZDdtQrB1BCs/maxresdefault.jpg)](https://www.youtube.com/watch?v=ZDdtQrB1BCs)
+
+Click the thumbnail above to watch the complete VERA demonstration.
+
 ## 🎨 Design System & Colour Palette
 
 VERA uses a dark interface with purple and lavender accents.
