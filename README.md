@@ -10,6 +10,27 @@ Built using React, TypeScript, Vite, and Tailwind CSS, VERA integrates browser-b
 
 Click the thumbnail above to watch the complete VERA demonstration.
 
+## 📸 Project Screenshots
+
+### Main Dashboard
+![VERA Dashboard](assets/screenshots/dashboard.webp.jpeg)
+
+### Core Modules
+![VERA Core Modules](assets/screenshots/core-modules.webp.jpeg)
+
+### AI Vision – Object Detection
+![Object Detection Demonstration](assets/screenshots/object-detection-demo.webp.jpeg)
+
+### ISL Gesture Recognition
+![ISL Good Gesture](assets/screenshots/isl-gesture-good.webp.jpeg)
+
+![ISL Zero Gesture](assets/screenshots/isl-gesture-zero.webp.jpeg)
+
+![ISL Open Palm Gesture](assets/screenshots/isl-open-palm.webp.jpeg)
+
+### OCR and Visual Analysis
+![OCR Analysis](assets/screenshots/ocr-analysis.webp.jpeg)
+
 ## 🎨 Design System & Colour Palette
 
 VERA uses a dark interface with purple and lavender accents.
