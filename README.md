@@ -1,134 +1,106 @@
 # VERA – Visual, Expressive & Real-time Assistant
 
-VERA is an AI-powered accessibility and unified communication web application designed to bring together visual assistance, hand gesture recognition, optical character recognition (OCR), speech assistance and conversational AI in one integrated interface.
+VERA (Visual, Expressive & Real-time Assistant) is an accessibility-focused web application prototype that brings together visual assistance, hand-gesture recognition, optical character recognition (OCR), speech assistance, and conversational AI in one interface.
 
-Built using **React 18, TypeScript, Vite and Tailwind CSS**, VERA combines browser-based machine learning and accessibility technologies to support more inclusive digital interaction.
-
----
+Built using React, TypeScript, Vite, and Tailwind CSS, VERA integrates browser-based machine-learning technologies and web APIs to explore more accessible digital interaction.
 
 ## 🎨 Design System & Colour Palette
 
-VERA features a futuristic dark interface with purple and lavender accents, designed to provide a consistent visual identity and clear interface hierarchy.
+VERA uses a dark interface with purple and lavender accents.
 
 | Colour | Hex Code | Purpose |
 |---|---|---|
-| Deep Navy/Black | `#090817` | Root background and dark canvas |
-| Deep Surface | `#0D1020` | Secondary containers and panel backgrounds |
-| Dark Violet Card | `#15172B` | Interactive card surfaces and panels |
-| Violet Glow | `#7C3AED` | Primary gradient anchor and active states |
-| Bright Purple | `#A855F7` | Accents, borders, badges and visual highlights |
-| Soft Lavender | `#C4B5FD` | Text highlights, links and visual reticles |
-| Light Lavender | `#DDD6FE` | Heading typography accents |
+| Deep Navy/Black | `#090817` | Root background |
+| Deep Surface | `#0D1020` | Secondary backgrounds |
+| Dark Violet Card | `#15172B` | Card and panel surfaces |
+| Violet Glow | `#7C3AED` | Primary accent |
+| Bright Purple | `#A855F7` | Highlights and visual accents |
+| Soft Lavender | `#C4B5FD` | Text highlights |
+| Light Lavender | `#DDD6FE` | Heading accents |
 
----
+## 🚀 Core Modules
 
-# 🚀 The Four Core Modules
+### 1. 👁️ AI Vision Assistant
 
-## 1. 👁️ AI Vision Assistant
+The AI Vision module uses webcam input and browser-based computer vision to provide visual assistance.
 
-The AI Vision module combines webcam input, object detection, image processing, OCR and speech synthesis to provide visual assistance.
+**Key capabilities**
+- Live webcam access.
+- Object detection using TensorFlow.js and COCO-SSD.
+- Display of detected object labels, bounding boxes, and confidence scores.
+- Image capture and supported camera controls.
+- Image-processing options, including contrast, inversion, brightness, grayscale, and edge detection.
+- OCR using Tesseract.js to extract printed English text.
+- Text-to-speech using the browser's Web Speech API.
+- Speech voice and playback settings.
 
-### Key Features
-
-- **Live Webcam Stream:** Accesses the device camera for real-time visual input.
-- **Camera Controls:** Includes camera access, zoom controls and image capture.
-- **Real-Time Object Detection:** Uses TensorFlow.js and the COCO-SSD model to identify supported objects from camera frames or captured images.
-- **Object Classification:** Displays detected object labels, bounding boxes and confidence scores.
-- **Confidence Threshold:** Provides an adjustable confidence threshold for filtering detection results.
-- **Assistive Vision Filters:** Includes image-processing filters:
-  - High Contrast
-  - Colour Inversion
-  - Sobel Edge Detection
-  - Brightness Adjustment
-  - Grayscale
-- **Optical Character Recognition (OCR):** Uses Tesseract.js to extract printed English text from images within the browser.
-- **Text-to-Speech (TTS):** Uses the browser's Web Speech API to convert text into spoken output.
-- **Speech Customisation:** Provides voice selection and adjustable speech rate and pitch.
-- **Visual Feedback:** Displays object detection results and processing information in the interface.
-
-### Technologies Used
-
+**Technologies**
 - TensorFlow.js
-- COCO-SSD (MobileNet V2 base model)
+- COCO-SSD (MobileNet V2)
 - Tesseract.js
 - HTML5 Camera and Canvas APIs
 - Web Speech API
 
----
+### 2. 🤟 Sign Language Assistance & Gesture Recognition
 
-## 2. 🤟 Sign Language Assistance & Gesture Recognition
+This module uses MediaPipe Hand Landmarker to track hand landmarks and custom geometric rules to recognise a limited set of predefined hand configurations.
 
-The Sign Language Assistance module uses computer vision and custom geometric rules to recognise a limited vocabulary of predefined hand gestures.
+**Key capabilities**
+- Webcam-based hand tracking.
+- Processing of 21 hand landmarks.
+- Finger-position and hand-configuration analysis.
+- Consecutive-frame stability checks.
+- Visual hand-tracking and gesture feedback.
 
-### Key Features
-
-- **Live Hand Tracking:** Uses MediaPipe Hand Landmarker to detect hands through the webcam.
-- **21 Hand Landmarks:** Processes the 21 landmark points returned by the hand-tracking model.
-- **Custom Gesture Recognition:** Evaluates finger positions, extension states and hand configurations using geometric rules.
-- **Gesture Stability:** Uses consecutive-frame stability checks to reduce inconsistent recognition.
-- **Visual Hand Tracking:** Displays detected hand landmarks and gesture recognition feedback.
-- **Gesture Recognition Results:** Displays the recognised gesture and corresponding description.
-
-### Supported Predefined Gesture Patterns
-
-VERA currently contains ten code-defined gesture patterns:
+**Predefined gesture patterns**
 
 | No. | Gesture | Description |
 |---|---|---|
-| 1 | ISL Number 1 | Index finger extended |
-| 2 | ISL Number 2 | Index and middle fingers extended |
-| 3 | ISL Number 3 | Three fingers extended |
-| 4 | ISL Number 4 | Four fingers extended |
-| 5 | ISL Number 5 | Open palm |
-| 6 | ISL Letter L | Thumb and index form an L-shape |
-| 7 | ISL Good | Thumbs-up |
-| 8 | ISL Bad | Thumbs-down |
-| 9 | ISL Call Me | Thumb and little finger extended |
-| 10 | ISL Letter O / Zero | Curved O-shaped hand configuration |
+| 1 | Number 1 | Index finger extended |
+| 2 | Number 2 | Index and middle fingers extended |
+| 3 | Number 3 | Three fingers extended |
+| 4 | Number 4 | Four fingers extended |
+| 5 | Number 5 | Open palm |
+| 6 | Letter L | Thumb and index finger form an L-shape |
+| 7 | Good | Thumbs-up |
+| 8 | Bad | Thumbs-down |
+| 9 | Call Me | Thumb and little finger extended |
+| 10 | Letter O / Zero | O-shaped hand configuration |
 
-### Additional Components
+**Additional components**
+- Sentence Builder for combining recognised gesture outputs.
+- Gesture Dictionary with gesture descriptions.
+- Practice and quiz components based on the predefined gesture vocabulary.
 
-- **Sentence Builder:** Accumulates recognised gesture outputs into phrases and supports speech output and copying.
-- **Gesture Dictionary:** Provides gesture descriptions, categories and hand-configuration guidance.
-- **Practice and Quiz Studio:** Provides gesture-based practice activities using the predefined gesture vocabulary.
+**Important limitation:** Gesture recognition is restricted to the predefined patterns implemented in VERA. It is not a complete Indian Sign Language (ISL) or American Sign Language (ASL) translation system. It does not currently interpret continuous signing or arbitrary signs.
 
-**Important Limitation:** Gesture recognition is restricted to the ten predefined patterns implemented in the application. VERA does not currently provide complete Indian Sign Language (ISL) translation, continuous sign-language interpretation or recognition of arbitrary signs.
-
-### Technologies Used
-
+**Technologies**
 - MediaPipe Tasks Vision
 - MediaPipe Hand Landmarker
 - Custom geometric and finger-position rules
 - React and TypeScript
 - Web Speech API
 
----
+### 3. 📞 Unified Accessible Communication
 
-## 3. 📞 Unified Accessible Communication
+This module brings messaging and calling-related interfaces together with browser-based audio and media capabilities.
 
-The Unified Communication module provides a communication interface combining messaging, calling-related components and audio accessibility features.
+**Included components**
+- Contact and conversation interfaces.
+- Predefined communication channels.
+- Message composition and display.
+- Image attachment interface.
+- Text-to-speech support for messages.
+- Audio and video calling interface.
+- Camera and microphone controls.
+- WebRTC-related browser components.
+- Screen-capture integration.
+- Audio visualisation using the Web Audio API.
+- Speech-recognition-based caption functionality.
 
-### Key Features
+**Important limitation:** This is a prototype. Some messaging responses and call interactions are simulated. The project does not currently include a complete persistent multi-user messaging backend or production-ready WebRTC signalling infrastructure. Browser support and permissions also affect media and speech features.
 
-- **Messaging Interface:** Provides contact and conversation interfaces with predefined channels.
-- **Communication Channels:** Includes channels such as:
-  - `#general-accessibility`
-  - `#asl-community`
-  - `#vision-support`
-- **Message Interaction:** Supports message composition and display within the application interface.
-- **Image Attachments:** Includes image attachment functionality in the messaging interface.
-- **Text-to-Speech for Messages:** Supports speech output for message content.
-- **Audio and Video Calling Interface:** Includes browser media capture and call-interface controls.
-- **Camera and Microphone Controls:** Provides controls for camera and microphone interaction.
-- **WebRTC Components:** Includes RTCPeerConnection-related browser functionality.
-- **Screen Sharing:** Includes browser screen-capture API integration.
-- **Audio Visualizer:** Uses the Web Audio API and AnalyserNode to visualise microphone audio activity.
-- **Live Captions Component:** Includes browser speech-recognition integration for speech-to-text captions.
-
-**Important Limitation:** The communication module is a prototype. Messaging responses and some call interactions are simulated. The project does not currently provide a complete production-ready multi-user messaging backend or a fully deployed WebRTC signalling infrastructure.
-
-### Technologies Used
-
+**Technologies**
 - React and TypeScript
 - WebRTC browser APIs
 - MediaDevices API
@@ -137,74 +109,56 @@ The Unified Communication module provides a communication interface combining me
 - Browser Speech Recognition
 - Web Speech API
 
----
+### 4. 🤖 AI Copilot & Chatbot
 
-## 4. 🤖 AI Copilot & Chatbot
+The AI Copilot provides a conversational interface using Google's Gemini API, with a local rule-based fallback.
 
-The AI Chatbot module provides conversational assistance through Google's Gemini API and a local rule-based fallback system.
+**Key capabilities**
+- Gemini API integration.
+- User-configurable Gemini API key.
+- Conversational prompt and response interface.
+- Local rule-based fallback responses.
+- Predefined prompt categories for accessibility, summarisation, writing, and related assistance.
+- Browser speech-recognition input.
+- Text-to-speech output.
+- Conversation display.
 
-### Key Features
+**Important limitation:** The local fallback is a rule-based response system, not an independently trained language model. Gemini functionality requires a valid API key and internet access.
 
-- **Google Gemini Integration:** Connects to Google's Gemini Generative Language API.
-- **Custom API Key Configuration:** Allows the user to configure a Gemini API key through the application interface.
-- **Conversational Interface:** Supports user prompts and assistant responses.
-- **Local Rule-Based Fallback:** Provides predefined responses for selected topics when Gemini is unavailable or an API key is not configured.
-- **Prompt Presets:** Includes predefined prompts for:
-  - Accessibility reviews
-  - Text summarisation
-  - Sign-language learning assistance
-  - Writing improvement
-  - Visual accessibility guidance
-- **Voice Input:** Includes browser speech-recognition functionality for voice-based interaction.
-- **Speech Output:** Supports text-to-speech responses.
-- **Chat Interface:** Displays conversation messages and response history.
-
-**Important Limitation:** The local fallback is a rule-based response system, not an independently trained large language model. Gemini responses require a valid API key and an internet connection.
-
-### Technologies Used
-
+**Technologies**
 - Google Gemini API
 - React and TypeScript
 - Fetch API
 - Web Speech API
-- Browser Local Storage for API-key configuration
+- Browser Local Storage
 
----
+## ⌨️ Accessibility Features
 
-# ⌨️ Accessibility Features & Keyboard Shortcuts
+VERA includes interface and speech customisation options.
 
-VERA includes accessibility controls to customise the interface and speech experience.
-
-| Shortcut | Function |
+| Keyboard Shortcut | Function |
 |---|---|
 | `Alt + H` | Toggle High Contrast Mode |
 | `Alt + D` | Toggle Dyslexia-Friendly Typography |
 | `Alt + S` | Stop active speech playback |
 
-### Additional Accessibility Controls
+Other accessibility options include:
+- High contrast mode.
+- Adjustable font sizes.
+- Dyslexia-friendly typography.
+- Voice feedback settings.
+- Speech rate and pitch controls.
+- Screen-reader announcement support.
+- Audio interaction cues.
 
-- High contrast mode
-- Adjustable font sizes
-- Dyslexia-friendly typography option
-- Voice feedback settings
-- Speech rate and pitch controls
-- Screen-reader announcement support
-- Audio interaction cues
-
-### Audio Feedback
-
-VERA uses the browser's Web Audio API to generate interface sound effects, including interaction and recognition feedback.
-
----
-
-# 🛠️ Technology Stack
+## 🛠️ Technology Stack
 
 | Technology | Application |
 |---|---|
-| React 18 | Frontend user interface |
+| React 18 | Frontend interface |
 | TypeScript | Application logic and type safety |
 | Vite | Development server and build tool |
-| Tailwind CSS | Styling and responsive interface |
+| Tailwind CSS | Styling |
 | TensorFlow.js | Browser-based machine learning |
 | COCO-SSD | Object detection |
 | MediaPipe Tasks Vision | Hand landmark detection |
@@ -212,22 +166,19 @@ VERA uses the browser's Web Audio API to generate interface sound effects, inclu
 | Google Gemini API | Conversational AI |
 | Web Speech API | Speech recognition and synthesis |
 | Web Audio API | Audio visualisation and sound effects |
-| WebRTC APIs | Browser-based communication components |
+| WebRTC APIs | Communication components |
 | HTML5 Canvas | Image processing and visualisation |
 
----
+## 💻 Running VERA Locally
 
-# 💻 Development & Running Locally
-
-## Prerequisites
-
+### Prerequisites
 - Node.js
 - npm
 - A modern web browser
 - Webcam access for camera-based features
-- Internet connection for downloading model assets and using the Gemini API
+- Internet connection for model assets and Gemini API access
 
-## Installation
+### Installation
 
 **1. Clone the repository**
 
@@ -235,7 +186,7 @@ VERA uses the browser's Web Audio API to generate interface sound effects, inclu
 git clone https://github.com/harsh-goyal7755/VERA.git
 ```
 
-**2. Navigate into the project directory**
+**2. Navigate to the project directory**
 
 ```bash
 cd VERA
@@ -265,51 +216,44 @@ npm run build
 npm run preview
 ```
 
-Open the local URL displayed in the terminal to access the application.
+Open the local URL displayed in the terminal.
 
----
+## 🔐 Privacy & Security
 
-# 🔐 Privacy & Security Notes
+- Camera and microphone access require browser permissions.
+- Object detection and OCR use browser-side libraries.
+- Gemini prompts are sent to Google's external API.
+- Accessibility preferences and the configured Gemini API key are stored in browser Local Storage.
+- Local Storage is not secure secret storage. This API-key approach should be replaced with secure server-side handling before production deployment.
+- Never commit API keys, passwords, or private user information to GitHub.
 
-- Camera access requires explicit browser permission.
-- OCR and object detection are implemented using browser-side libraries.
-- Gemini API requests are sent to Google's external API.
-- The current prototype stores accessibility preferences and the configured Gemini API key in browser Local Storage.
-- Local Storage is not secure secret storage. Do not use this API-key handling approach for a production deployment.
-- Never commit API keys, passwords or private user data to GitHub.
+## ⚠️ Project Scope & Limitations
 
----
-
-# ⚠️ Project Scope & Limitations
-
-VERA is a working web application prototype combining several accessibility-focused technologies.
+VERA is a working web application prototype.
 
 - Gesture recognition is limited to ten predefined patterns.
-- Gesture recognition is based on geometric rules rather than a general-purpose sign-language translation model.
-- Object detection is based on the pretrained COCO-SSD model and its supported classes.
-- OCR currently uses the English language configuration.
+- Gesture recognition uses geometric rules rather than a general-purpose sign-language translation model.
+- Object detection uses the pretrained COCO-SSD model and its supported object classes.
+- OCR currently uses English language configuration.
 - Chatbot fallback responses are rule-based.
 - Messaging and some calling interactions are simulated.
-- A complete persistent database and production communication backend are not currently integrated.
-- Browser-dependent features such as speech recognition, speech synthesis and screen capture may behave differently across browsers.
+- A complete persistent database and production communication backend are not integrated.
+- Speech recognition, speech synthesis, and screen capture depend on browser capabilities and permissions.
+- No independently validated overall accuracy or performance benchmark is claimed.
 
----
+## 🔮 Future Scope
 
-# 🔮 Future Scope
-
-Potential future improvements include:
+Potential improvements include:
 
 - Expanding the gesture vocabulary and improving recognition reliability.
 - Developing continuous sign-language recognition.
 - Integrating persistent database storage.
 - Implementing a backend for multi-user messaging.
 - Completing WebRTC signalling and remote communication functionality.
-- Improving accessibility testing and performance evaluation.
-- Enhancing the chatbot and conversational capabilities.
+- Conducting systematic accessibility and performance evaluations.
+- Enhancing conversational AI capabilities.
 
----
-
-# 👨‍💻 Author
+## 👨‍💻 Author
 
 **Harsh Goyal**
 
@@ -317,8 +261,6 @@ B.Tech – Computer Science and Engineering
 Specialisation: Artificial Intelligence and Machine Learning
 
 GitHub: https://github.com/harsh-goyal7755
-
----
 
 **Project:** VERA – Visual, Expressive & Real-time Assistant
 
