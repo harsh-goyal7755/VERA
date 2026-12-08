@@ -31,6 +31,17 @@ Click the thumbnail above to watch the complete VERA demonstration.
 ### OCR and Visual Analysis
 ![OCR Analysis](assets/screenshots/ocr-analysis.webp.jpeg)
 
+## 🏆 Research Recognition
+
+**VERA research paper accepted for presentation at ICIDACT 2026**
+
+- Conference: International Conference on Intelligent Data Analytics and Computing Technologies (ICIDACT 2026)
+- Paper ID: DACT-179
+- Presentation dates: 11–13 December 2026
+- Institution: LNCT&S, Bhopal
+
+*Paper: VERA – An Integrated Web-Based Prototype for Visual Assistance, Gesture Support, and Conversational Communication.*
+
 ## 🎨 Design System & Colour Palette
 
 VERA uses a dark interface with purple and lavender accents.
